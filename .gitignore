@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.tools/
+downloads/
+external/
+build/
+results/
+tmp/
+NL-SHADE-LBC.pdf
+*.pyc

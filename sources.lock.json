@@ -1,0 +1,37 @@
+{
+  "cec2022_full.zip": {
+    "url": "https://raw.githubusercontent.com/P-N-Suganthan/2022-SO-BO/main/2022-Full-Download.zip",
+    "sha256": "719226a17410b4c2227b282da3d4618e84d1b3cd9e555142cf044d658f9eeca3",
+    "bytes": 15216401
+  },
+  "cec2022.zip": {
+    "url": "https://raw.githubusercontent.com/P-N-Suganthan/2022-SO-BO/main/CEC2022.zip",
+    "sha256": "dd46b9efcfe79253c1dc0cb0f09c7f0ed0e24d5eb235ee14ca09be29f7def626",
+    "bytes": 450708
+  },
+  "cec2022_python.zip": {
+    "url": "https://raw.githubusercontent.com/P-N-Suganthan/2022-SO-BO/main/Python-CEC2022.zip",
+    "sha256": "f34b50d67e8bf5c1663d7982711ae3cf7871cb66412314177061573b58b85062",
+    "bytes": 206846
+  },
+  "cec2021_top.zip": {
+    "url": "https://raw.githubusercontent.com/P-N-Suganthan/2021-SO-BCO/main/Codes-of-top-methods%20(1).zip",
+    "sha256": "15ac64d98572f9bcf99098764dec8a90a9acf3aed240a4e9f6952c027f412627",
+    "bytes": 5662285
+  },
+  "cec2021_papers.zip": {
+    "url": "https://raw.githubusercontent.com/P-N-Suganthan/2021-SO-BCO/main/Top4-PDF-papers.zip",
+    "sha256": "10387ae7058f852af6949107fb27e5257ea6a27b8b3aed658bc43f7f59cbf6e2",
+    "bytes": 2674369
+  },
+  "cec2022_report.pdf": {
+    "url": "https://raw.githubusercontent.com/P-N-Suganthan/2022-SO-BO/main/CEC2022%20TR.pdf",
+    "sha256": "ff1cd1e441af551687bd516442fe1bca0a65ae1d04582766b4595106e563a515",
+    "bytes": 1288576
+  },
+  "lshade_rsp.cpp": {
+    "url": "https://raw.githubusercontent.com/VladimirStanovov/LSHADE-RSP/82334c57a2e25627feed5db7ef3701d49d559042/main.cpp",
+    "sha256": "e9b75309cf7a91ba72f26d80bb1b170a108b92bb21457b7e962ad0ff953d3c83",
+    "bytes": 20849
+  }
+}

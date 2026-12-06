@@ -1,0 +1,57 @@
+{
+  "archive": "validated_results.zip",
+  "sha256": "03d6eb93b8c3a6a5cbeefc46818e20e753e82db8c128aa23673a11848a5ee132",
+  "bytes": 3978617,
+  "files": 3710,
+  "experiments": {
+    "smoke": {
+      "status": {
+        "expected_jobs": 144,
+        "completed_jobs": 144,
+        "failed_jobs": 0,
+        "paper_sized_protocol": false,
+        "full_protocol_completed": false,
+        "replication_claim": "No automatic validation claim. Review evaluator checks, source differences, and statistical results.",
+        "lbc_30_run_protocol_completed": false
+      },
+      "identity": "63ded4ba44067df5e08ebf4362876b2adbb9180c8e062d4c15967a0bffa582a6"
+    },
+    "pilot": {
+      "status": {
+        "expected_jobs": 72,
+        "completed_jobs": 72,
+        "failed_jobs": 0,
+        "paper_sized_protocol": false,
+        "full_protocol_completed": false,
+        "replication_claim": "No automatic validation claim. Review evaluator checks, source differences, and statistical results.",
+        "lbc_30_run_protocol_completed": false
+      },
+      "identity": "46964af0755ce26bb10d353e090d55ca8a65f9710ca147dfb9dbeafe5f4400f0"
+    },
+    "full_budget_check": {
+      "status": {
+        "expected_jobs": 144,
+        "completed_jobs": 144,
+        "failed_jobs": 0,
+        "paper_sized_protocol": false,
+        "full_protocol_completed": false,
+        "replication_claim": "No automatic validation claim. Review evaluator checks, source differences, and statistical results.",
+        "lbc_30_run_protocol_completed": false
+      },
+      "identity": "63bb3bc2e6631632cc0c2d84ebf53ddf1233c73389db80c340b164afffc5b239"
+    },
+    "lbc_paper": {
+      "status": {
+        "expected_jobs": 720,
+        "completed_jobs": 720,
+        "failed_jobs": 0,
+        "paper_sized_protocol": false,
+        "full_protocol_completed": false,
+        "replication_claim": "No automatic validation claim. Review evaluator checks, source differences, and statistical results.",
+        "lbc_30_run_protocol_completed": true
+      },
+      "identity": "01305563fc0cbe4ce2294a60b2a94008754ae77d5d2c1694cfcf831e1c5b1ba8"
+    }
+  },
+  "note": "Raw optimization evidence only; source packages, compilers, binaries, and the original paper PDF are excluded."
+}

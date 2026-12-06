@@ -1,6 +1,64 @@
-# A Simple Introduction to NL-SHADE-LBC
+# NL-SHADE-LBC: implementation and paper reproduction
 
-This project aims to study the paper, implement the algorithm, and prepare a presentation explaining it. The project currently contains an algorithm introduction; implementation and experiments have not started yet.
+An English-only workflow for studying and reproducing Stanovov et al. (2022), *NL-SHADE-LBC algorithm with linear parameter adaptation bias change for CEC 2022 Numerical Optimization*. It includes all six methods from the paper's comparison: **NL-SHADE-LBC, NL-SHADE-RSP, L-SHADE-RSP, MLS-LSHADE, MadDE, and APGSK-IMODE**.
+
+Four optimizers use original C++ source through generated adapters. MadDE and APGSK-IMODE use source-based NumPy ports. Every method uses the same official CEC 2022 C++ benchmark and data. Original sources are downloaded locally with SHA-256 verification; upstream code is not silently relicensed or republished.
+
+**Start here: [Reproduce_NL_SHADE_LBC.ipynb](Reproduce_NL_SHADE_LBC.ipynb).** The notebook prepares the tools, checks the benchmark, runs/resumes experiments, and displays results, paper-reference comparisons, convergence curves, and statistics. Its default profile is a small smoke run. Read [implementation provenance and known differences](docs/PROVENANCE.md) and [hyperparameters](docs/HYPERPARAMETERS.md) before interpreting results.
+
+## Setup and execution
+
+Use Python 3.10+ and a C++17 compiler. This project was validated on Windows x64 with Python 3.14.6. `requirements-tested.txt` records the tested package versions; `requirements.txt` provides more portable minimum requirements.
+
+```powershell
+python -m pip install -r requirements.txt
+python tools/setup_environment.py
+jupyter notebook Reproduce_NL_SHADE_LBC.ipynb
+```
+
+If needed, setup installs Zig 0.15.2 under `.tools/` in this project. A first build needs internet access to obtain the official source archives and compiler; subsequent matching builds reuse the local files. GCC and Clang are also supported, or set `CXX` to your compiler executable. The APGSK reference RAR needs a RAR-capable `tar`/archive tool for extraction; Windows' bundled `tar` was used here.
+
+The same workflow is available from the terminal:
+
+```powershell
+python -m reproduction run --config configs/smoke.json
+python -m reproduction analyze results/smoke
+python -m reproduction run --config configs/paper.json --workers 4
+python -m reproduction analyze results/paper
+```
+
+## Experiment profiles
+
+| Profile | Methods / cases | Runs per case | Evaluation budget | Purpose |
+|---|---|---:|---|---|
+| `smoke` | Six methods, F1-F12, 10D and 20D | 1 | 2,000 | Execution and accounting checks |
+| `pilot` | Six methods, F1/F4/F9/F12, 10D | 3 | 200,000 | Small repeated experiment at the paper's 10D budget |
+| `full_budget_check` | Six methods, F1-F12, 10D and 20D | 1 | 200,000 / 1,000,000 | Full-budget execution coverage; no multi-run inference |
+| `lbc_paper` | NL-SHADE-LBC, F1-F12, 10D and 20D | 30 | 200,000 / 1,000,000 | Reproduce the target algorithm's 24 result rows |
+| `paper` | Six methods, F1-F12, 10D and 20D | 30 | 200,000 / 1,000,000 | Complete 4,320-job comparison, 2.592 billion optimization evaluations |
+
+Set `PROFILE` in the notebook or use the corresponding JSON configuration. Use a new output directory/label after changing the protocol or implementation. An unchanged experiment resumes verified completed jobs; interrupted or failed jobs restart from their recorded seeds. Worker count can change without altering scientific settings.
+
+The workflow records all actual evaluations, including initialization and DSCG local search, stops at the exact budget, and stores 16 convergence checkpoints. Saved solutions are independently re-evaluated after optimization. Runs are isolated in separate processes to avoid sharing the benchmark's global state.
+
+## Outputs and validation
+
+`results/<label>/` contains `manifest.json`, run-level `runs.csv`, per-job results, traces, and solution vectors. Its `analysis/` directory contains summary tables, paper-reference differences, Mann-Whitney tests with and without speed tie breaking, Friedman ranks, completeness status, and convergence PNGs. Raw generated data is ignored by Git; the validation report and portable evidence snapshots describe what was actually executed.
+
+```powershell
+python -m pytest -q
+python tools/check_benchmark.py
+```
+
+The tests cover all 24 benchmark optima, scalar/batch agreement, donor constraints, deterministic runs, exact evaluation counts, saved-solution integrity, and statistical calculations. The separate cross-check script also compares the official C++ evaluator against the independently distributed official Python reference and records any reference errors explicitly.
+
+**Reproduction limits:** the released LBC code differs from the paper in selective pressure and other details; an optional `NL-SHADE-LBC-paper-rank` variant changes only its rank coefficient. The source MATLAB ports have not been compared by execution against MATLAB/Octave. The paper's Table VI contains an inconsistent 10D F2 row, and its exact Friedman/tie-breaking code is unavailable. These issues are documented and never converted into claims of exact replication. Published parameter settings are preserved in the main experiment; later tuning results are documented separately.
+
+See [the validation report](docs/VALIDATION.md) for completed runs, observed results, and remaining limitations.
+
+## Algorithm introduction
+
+The following accessible overview explains the method before its implementation details.
 
 ## What problem does the algorithm solve?
 
@@ -58,4 +116,4 @@ Vladimir Stanovov, Shakhnaz Akhmedova, Eugene Semenkin (2022). *NL-SHADE-LBC alg
 
 [Read the paper via DOI](https://doi.org/10.1109/CEC55065.2022.9870295)
 
-This introduction is based on Sections II-IV of the paper. A precise implementation will require a separate review of its equations and pseudocode.
+This introduction is based on Sections II-IV of the paper. The executable implementation and its source-specific differences are documented above.

@@ -1,0 +1,11 @@
+{
+  "label": "pilot",
+  "algorithms": ["NL-SHADE-LBC", "NL-SHADE-RSP", "L-SHADE-RSP", "MLS-LSHADE", "MadDE", "APGSK-IMODE"],
+  "dimensions": [10],
+  "functions": [1, 4, 9, 12],
+  "runs": 3,
+  "budgets": {"10": 200000},
+  "base_seed": 20221201,
+  "workers": 4,
+  "parameters": {}
+}

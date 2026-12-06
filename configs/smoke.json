@@ -1,0 +1,11 @@
+{
+  "label": "smoke",
+  "algorithms": ["NL-SHADE-LBC", "NL-SHADE-RSP", "L-SHADE-RSP", "MLS-LSHADE", "MadDE", "APGSK-IMODE"],
+  "dimensions": [10, 20],
+  "functions": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "runs": 1,
+  "budgets": {"10": 2000, "20": 2000},
+  "base_seed": 20221201,
+  "workers": 4,
+  "parameters": {}
+}

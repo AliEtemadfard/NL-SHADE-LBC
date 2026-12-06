@@ -1,0 +1,24 @@
+{
+  "source": "Stanovov et al. (2022), DOI 10.1109/CEC55065.2022.9870295, Tables I and II",
+  "mann_whitney_alpha": 0.01,
+  "wins_ties_losses": {
+    "NL-SHADE-RSP": {"10": [7,3,2], "20": [6,4,2]},
+    "APGSK-IMODE": {"10": [10,1,1], "20": [8,1,3]},
+    "MLS-LSHADE": {"10": [9,1,2], "20": [5,3,4]},
+    "MadDE": {"10": [11,0,1], "20": [7,3,2]},
+    "L-SHADE-RSP": {"10": [7,4,1], "20": [4,5,3]}
+  },
+  "reported_friedman_rank_sums": {
+    "NL-SHADE-RSP": {"10": 33.62, "20": 38.37},
+    "APGSK-IMODE": {"10": 36.13, "20": 39.33},
+    "MLS-LSHADE": {"10": 29.08, "20": 19.53},
+    "MadDE": {"10": 39.72, "20": 38.43},
+    "L-SHADE-RSP": {"10": 30.35, "20": 22.78},
+    "NL-SHADE-LBC": {"10": 11.10, "20": 21.55}
+  },
+  "notes": [
+    "Table VI F2 10D reports worst=0 but positive mean and standard deviation. Preserve rather than repair the published values.",
+    "The paper does not publish its precise Friedman blocking and tie-breaking code. Standard Friedman output is labeled separately.",
+    "Reference values are rounded published summaries, not raw observations or synthetic samples."
+  ]
+}
